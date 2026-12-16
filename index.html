@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1E2B">
+<title>Voce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- fond photo commun à toutes les stories -->
+<div class="fond" aria-hidden="true">
+  <div class="fond__photo" id="photo-archive"></div>
+  <div class="fond__photo" id="photo-reprise"></div>
+  <video class="fond__camera" id="camera" autoplay muted playsinline></video>
+  <div class="fond__teinte"></div>
+  <div class="fond__grain"></div>
+</div>
+
+<!-- barre de progression : un segment par chant, il se remplit avec les pas -->
+<div class="progression" id="progression" hidden></div>
+
+<main>
+  <section class="story actif" id="accueil">
+    <div class="logo" role="img" aria-label="Voce"><span class="logo__reflet">VOCE</span><span class="logo__trait"></span><span>VOCE</span></div>
+    <p class="grand">Cinq chants corses. Deux époques. Toi au milieu.</p>
+    <button class="bouton" id="btn-commencer">Mets tes écouteurs et commence</button>
+  </section>
+
+  <section class="story" id="calibrage">
+    <p class="grand">Mets-toi face au fond du couloir.</p>
+    <p class="petit" id="etat">Les archives sont à ta gauche. Aujourd’hui, à ta droite.</p>
+    <button class="bouton" id="btn-pret">C’est parti</button>
+  </section>
+
+  <section class="story story--chant" id="chant">
+    <p class="grand" id="phrase"></p>
+    <div class="carte" id="carte">
+      <div class="carte__vignette" id="vignette"></div>
+      <div class="carte__texte"><strong id="carte-titre"></strong><span id="carte-qui"></span></div>
+    </div>
+    <p class="astuce" id="astuce">Tourne-toi vers un mur.</p>
+  </section>
+
+  <section class="story" id="bilan">
+    <p class="enorme" id="bilan-chiffre">0 %</p>
+    <p class="moyen" id="bilan-phrase"></p>
+    <button class="bouton" id="btn-question">Continuer</button>
+  </section>
+
+  <section class="story" id="question">
+    <p class="grand">Ces chants, il faut les garder comme ils étaient, ou les transformer ?</p>
+    <div class="choix">
+      <button class="bouton" data-choix="garder">Les garder</button>
+      <button class="bouton bouton--creux" data-choix="transformer">Les transformer</button>
+    </div>
+  </section>
+
+  <section class="story" id="merci">
+    <p class="grand">Merci. Ces voix continuent avec toi.</p>
+    <a class="bouton" id="lien-archives" target="_blank" rel="noopener">Écouter les archives en ligne</a>
+  </section>
+</main>
+
+<!-- simulation sur ordinateur (ou avec ?sim=1) -->
+<div class="sim" id="sim" hidden>
+  <input type="range" id="sim-angle" min="-90" max="90" value="0" aria-label="Orientation simulée">
+  <button id="sim-pas">+1 pas</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
