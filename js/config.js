@@ -66,7 +66,7 @@ window.VOCE = {
       archive: { titre: "U Catagnonu", qui: "GhjuvanAndria Culioli", annee: "1962",
                  audio: "audio/5-catagnonu-archive.mp3", debut: 0, vignette: "" },
       reprise: { titre: "U Catagnonu", qui: "Jacques Culioli", annee: "2000",
-                 audio: "audio/5-catagnonu-reprise.mp3", debut: 0, vignette: "" }
+                 audio: "audio/5-reprise-u-catagnonu-mxpyt6g3.mp3", debut: 10.2, vignette: "" }
     }
   ]
 };
