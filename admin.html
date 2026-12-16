@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1E2B">
+<title>Voce, administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="logo" role="img" aria-label="Voce"><span class="logo__reflet">VOCE</span><span class="logo__trait"></span><span>VOCE</span></div>
+  <p>Administration des chants</p>
+</header>
+
+<!-- connexion à GitHub -->
+<section class="bloc" id="connexion">
+  <h2>Connexion</h2>
+  <p class="aide">Les changements sont enregistrés dans le dépôt GitHub du site. Il faut un jeton d’accès GitHub, à créer une seule fois.</p>
+  <details class="aide">
+    <summary>Comment créer le jeton</summary>
+    <ol>
+      <li>Se connecter à GitHub avec le compte qui possède le dépôt.</li>
+      <li>Ouvrir <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+      <li>Nom : « Voce admin ». Durée : au choix (par exemple 1 an).</li>
+      <li>Repository access : « Only select repositories », puis choisir le dépôt du site.</li>
+      <li>Permissions, Repository permissions, Contents : « Read and write ».</li>
+      <li>Cliquer sur « Generate token », copier le jeton et le coller ci-dessous.</li>
+    </ol>
+    <p>Le jeton reste enregistré dans ce navigateur seulement. Sur un ordinateur partagé, cliquer sur « Se déconnecter » après usage.</p>
+  </details>
+  <div class="champs">
+    <label>Compte GitHub<input id="gh-compte" autocomplete="off"></label>
+    <label>Dépôt<input id="gh-depot" autocomplete="off"></label>
+    <label>Branche<input id="gh-branche" autocomplete="off" value="main"></label>
+    <label class="large">Jeton d’accès<input id="gh-jeton" type="password" autocomplete="off"></label>
+  </div>
+  <div class="actions">
+    <button class="bouton" id="btn-connexion">Se connecter</button>
+    <button class="bouton bouton--creux" id="btn-deconnexion" hidden>Se déconnecter</button>
+  </div>
+  <p class="message" id="msg-connexion"></p>
+</section>
+
+<!-- les chants, remplis par admin.js -->
+<div id="chants"></div>
+
+<!-- enregistrement -->
+<section class="bloc bloc--fin">
+  <div class="actions">
+    <button class="bouton" id="btn-enregistrer" disabled>Enregistrer sur le site</button>
+  </div>
+  <p class="message" id="msg-enregistrer"></p>
+</section>
+
+<template id="modele-chant">
+  <section class="bloc chant">
+    <h2 class="chant__num"></h2>
+    <label class="large">Phrase affichée<input data-champ="phrase"></label>
+    <div class="paire"></div>
+  </section>
+</template>
+
+<template id="modele-piste">
+  <div class="piste">
+    <h3 class="piste__cote"></h3>
+    <div class="champs">
+      <label class="large">Titre<input data-champ="titre"></label>
+      <label>Voix<input data-champ="qui"></label>
+      <label>Année<input data-champ="annee" class="mono"></label>
+    </div>
+    <div class="fichier">
+      <span class="mono fichier__nom"></span>
+      <label class="bouton bouton--petit">Changer la musique<input type="file" accept="audio/*" hidden></label>
+    </div>
+    <div class="lecteur">
+      <div class="curseur">
+        <input type="range" min="0" max="0" step="0.1" value="0" aria-label="Moment où la musique commence">
+        <div class="curseur__info mono"><span>Début : <b class="t-debut">0:00.0</b></span><span class="t-duree"></span></div>
+      </div>
+      <div class="actions">
+        <button class="bouton bouton--petit btn-ecouter">Écouter à partir du début choisi</button>
+        <button class="bouton bouton--petit bouton--creux btn-ici">Commencer ici</button>
+      </div>
+      <p class="aide">Écoute, puis clique sur « Commencer ici » au bon moment. Ou fais glisser le curseur. <span class="t-lecture mono"></span></p>
+    </div>
+    <audio preload="metadata"></audio>
+  </div>
+</template>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

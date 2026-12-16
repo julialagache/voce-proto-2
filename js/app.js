@@ -88,7 +88,8 @@
 
   function creerPiste(cote) {
     const el = new Audio();
-    el.loop = true;            // le chant recommence à la fin : seule la marche fait passer au suivant
+    // le chant recommence à la fin, au moment choisi (debut) : seule la marche fait passer au suivant
+    el.loop = false;
     el.preload = 'auto';
     el.setAttribute('playsinline', '');
     const source = ctx.createMediaElementSource(el);
@@ -108,8 +109,12 @@
     } else {
       source.connect(gain).connect(bus);
     }
-    const piste = { el, gain, test: null, cote };
+    const piste = { el, gain, test: null, cote, debut: 0 };
     el.addEventListener('error', () => lancerSonTest(piste));  // fichier absent : son de test
+    el.addEventListener('ended', () => {                        // boucle à partir du moment choisi
+      try { el.currentTime = piste.debut; } catch (e) {}
+      el.play().catch(() => {});
+    });
     return piste;
   }
 
@@ -146,8 +151,12 @@
     ['archive', 'reprise'].forEach((cote) => {
       const p = pistes[cote];
       arreterSonTest(p);
+      p.debut = Math.max(0, +chant[cote].debut || 0);
       p.el.src = chant[cote].audio;
-      p.el.currentTime = 0;
+      // on attend de connaître la durée pour sauter au moment choisi
+      p.el.addEventListener('loadedmetadata', () => {
+        try { p.el.currentTime = Math.min(p.debut, Math.max(0, p.el.duration - 1)); } catch (e) {}
+      }, { once: true });
       p.el.play().catch(() => lancerSonTest(p));
     });
   }

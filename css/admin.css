@@ -1,0 +1,75 @@
+/* VOCE : page d'administration (backoffice) */
+:root {
+  --bleu: #1E3A52;
+  --nuit: #0F1E2B;
+  --papier: #EDEBE4;
+  --pale: #A9B6C2;
+  --titre: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  --texte: "Instrument Sans", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--nuit); color: var(--papier); font-family: var(--texte); font-size: 16px; line-height: 1.45;
+  max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+a { color: var(--papier); }
+.mono { font-family: var(--mono); }
+
+/* en-tête */
+.entete { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+.entete p { color: var(--pale); }
+.logo { display: inline-flex; align-items: center; gap: .1em; font-family: var(--titre); font-weight: 700; font-size: 44px; line-height: .85; white-space: nowrap; }
+.logo__reflet { display: inline-block; transform: scaleX(-1); opacity: .28; }
+.logo__trait { display: inline-block; width: 2px; height: .85em; background: currentColor; }
+
+/* blocs */
+.bloc { padding: 28px 0; border-top: 1px solid var(--bleu); display: flex; flex-direction: column; gap: 16px; }
+.bloc--fin { position: sticky; bottom: 0; background: var(--nuit); padding: 16px 0; }
+h2 { font-family: var(--titre); font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; }
+h3 { font-family: var(--titre); font-weight: 700; font-size: 20px; text-transform: uppercase; }
+.aide { color: var(--pale); font-size: 14px; }
+.aide summary { cursor: pointer; color: var(--papier); }
+.aide ol { margin: 10px 0; padding-left: 20px; display: grid; gap: 4px; }
+
+/* champs */
+.champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--pale); }
+.large { grid-column: 1 / -1; }
+input:not([type="range"]):not([type="file"]) { background: transparent; color: var(--papier); border: 1px solid var(--bleu);
+  padding: 10px 12px; font-size: 16px; }
+input:focus { outline: 2px solid var(--pale); outline-offset: 1px; }
+
+/* boutons */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bouton { border: none; border-radius: 999px; background: var(--papier); color: var(--nuit); font-weight: 600; font-size: 16px;
+  padding: 13px 24px; cursor: pointer; display: inline-flex; align-items: center; color: var(--nuit); }
+.bouton--creux { background: transparent; color: var(--papier); box-shadow: inset 0 0 0 2px var(--papier); }
+.bouton--petit { font-size: 14px; padding: 9px 16px; }
+.bouton:disabled { opacity: .4; cursor: default; }
+.message { font-size: 14px; color: var(--pale); min-height: 1.4em; white-space: pre-line; }
+.message.erreur { color: var(--papier); font-weight: 600; }
+
+/* une paire : archive (papier) à gauche, reprise (bleu) à droite */
+.paire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .paire { grid-template-columns: 1fr; } }
+.piste { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.piste--archive { background: var(--papier); color: var(--bleu); }
+.piste--archive label, .piste--archive .aide { color: var(--bleu); }
+.piste--archive input:not([type="range"]):not([type="file"]) { color: var(--bleu); border-color: var(--pale); }
+.piste--archive input:focus { outline-color: var(--bleu); }
+.piste--archive .bouton { background: var(--bleu); color: var(--papier); }
+.piste--archive .bouton--creux { background: transparent; color: var(--bleu); box-shadow: inset 0 0 0 2px var(--bleu); }
+.piste--reprise { background: var(--bleu); color: var(--papier); }
+.piste--reprise input:not([type="range"]):not([type="file"]) { border-color: var(--pale); }
+
+.fichier { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fichier__nom { font-size: 13px; word-break: break-all; }
+.fichier__nom.nouveau::after { content: "  (nouveau, pas encore enregistré)"; font-family: var(--texte); }
+
+/* curseur du début */
+.curseur input { width: 100%; accent-color: currentColor; }
+.piste--archive .curseur input { accent-color: var(--bleu); }
+.piste--reprise .curseur input { accent-color: var(--papier); }
+.curseur__info { display: flex; justify-content: space-between; font-size: 13px; }
+.lecteur[aria-disabled="true"] { opacity: .45; pointer-events: none; }
